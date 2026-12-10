@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ScanForm } from "@/components/features/ScanForm";
 
 export function Hero() {
   return (
@@ -20,9 +21,7 @@ export function Hero() {
         </p>
 
         <div className="mt-10 flex justify-center gap-4">
-          <Button size="lg">
-            Start Free Scan
-          </Button>
+          <ScanForm />
 
           <Button
             variant="outline"

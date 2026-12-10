@@ -1,22 +1,19 @@
-import { Button } from "@/components/ui/button";
+import { Hero } from "@/components/marketing/Hero";
+import { Features } from "@/components/marketing/Features";
+import { DashboardPreview } from "@/components/marketing/DashboardPreview";
+import { HowItWorks } from "@/components/marketing/HowItWorks";
+import { Footer } from "@/components/marketing/Footer";
+import { Navbar } from "@/components/marketing/Navbar";
 
 export default function Home() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-6">
-      <h1 className="text-6xl font-bold text-center">
-        AccessLens
-      </h1>
-
-      <p className="mt-4 max-w-2xl text-center text-muted-foreground">
-        Scan websites, discover accessibility issues, and generate
-        actionable WCAG compliance reports.
-      </p>
-
-      <div className="mt-8">
-        <Button size="lg">
-          Start Audit
-        </Button>
-      </div>
-    </main>
+    <>
+      <Navbar />
+      <Hero />
+      <Features />
+      <DashboardPreview />
+      <HowItWorks />
+      <Footer />
+    </>
   );
 }

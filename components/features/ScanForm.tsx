@@ -10,6 +10,11 @@ import {
     scanSchema,
     ScanFormData,
 } from "@/lib/validations/scan";
+import { useState } from "react";
+import { runScan } from "@/services/scan-service";
+import { useRouter } from "next/navigation";
+import { saveReport }
+    from "@/lib/report-storage";
 
 export function ScanForm() {
     const {
@@ -20,12 +25,24 @@ export function ScanForm() {
         resolver: zodResolver(scanSchema),
     });
 
-    const onSubmit = (
+    const [isLoading, setIsLoading] = useState(false);
+    const router = useRouter();
+
+    const onSubmit = async (
         data: ScanFormData
     ) => {
-        window.location.href =
-            "/results?url=" +
-            encodeURIComponent(data.url);
+        try {
+            setIsLoading(true);
+
+            const report =
+                await runScan(data.url);
+
+            saveReport(report);
+
+            router.push("/results");
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     return (
@@ -47,8 +64,11 @@ export function ScanForm() {
             <Button
                 type="submit"
                 className="w-full"
+                disabled={isLoading}
             >
-                Run Accessibility Scan
+                {isLoading
+                    ? "Scanning..."
+                    : "Run Accessibility Scan"}
             </Button>
         </form>
     );

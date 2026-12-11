@@ -1,8 +1,5 @@
-import { mockReport } from "@/lib/mock-report";
-
-import { ScoreCard } from "@/components/report/ScoreCard";
-import { SummaryCards } from "@/components/report/SummaryCards";
-import { IssuesTable } from "@/components/report/IssuesTable";
+import { Suspense } from "react";
+import ResultsContent from "./ResultsContent";
 
 export default function ResultsPage() {
   return (
@@ -11,25 +8,9 @@ export default function ResultsPage() {
         Accessibility Report
       </h1>
 
-      <ScoreCard
-        score={mockReport.score}
-      />
-
-      <SummaryCards
-        critical={
-          mockReport.summary.critical
-        }
-        warnings={
-          mockReport.summary.warnings
-        }
-        passed={
-          mockReport.summary.passed
-        }
-      />
-
-      <IssuesTable
-        issues={mockReport.issues}
-      />
+      <Suspense fallback={<p>Loading report...</p>}>
+        <ResultsContent />
+      </Suspense>
     </main>
   );
 }

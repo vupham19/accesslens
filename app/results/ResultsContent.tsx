@@ -1,7 +1,5 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
-
 import { ScoreCard } from "@/components/report/ScoreCard";
 import { SummaryCards } from "@/components/report/SummaryCards";
 import { IssuesTable } from "@/components/report/IssuesTable";
@@ -15,10 +13,7 @@ import { getReport }
   from "@/lib/report-storage";
 
 export default function ResultsContent() {
-  const searchParams = useSearchParams();
 
-  const scannedUrl =
-    searchParams.get("url") ?? "example.com";
   const [report, setReport] =
     useState<any>(null);
 
@@ -43,15 +38,15 @@ export default function ResultsContent() {
   return (
     <>
       <p className="text-muted-foreground">
-        Scanned URL: {scannedUrl}
+        Scanned URL: {report.scannedUrl}
       </p>
 
       <ScoreCard score={report.score} />
 
       <SummaryCards
-        critical={report.summary.critical}
-        warnings={report.summary.warnings}
-        passed={report.summary.passed}
+        critical={report.summary?.critical}
+        warnings={report.summary?.warnings}
+        passed={report.summary?.passed}
       />
 
       <div className="grid gap-6 lg:grid-cols-2">

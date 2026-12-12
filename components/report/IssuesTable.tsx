@@ -42,7 +42,7 @@ export function IssuesTable({
             </TableHeader>
 
             <TableBody>
-                {issues.map((issue) => (
+                {issues?.map((issue) => (
                     <TableRow key={issue.rule}>
                         <TableCell>{issue.rule}</TableCell>
                         <TableCell>

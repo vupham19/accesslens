@@ -67,7 +67,7 @@ export function ScanForm() {
                 disabled={isLoading}
             >
                 {isLoading
-                    ? "Scanning..."
+                    ? "Running Accessibility Scan..."
                     : "Run Accessibility Scan"}
             </Button>
         </form>

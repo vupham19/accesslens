@@ -1,10 +1,28 @@
 import { prisma } from "../lib/prisma.js";
 
-export async function saveScan() {
+type Issue = {
+  rule: string;
+  severity: string;
+  status: string;
+};
+
+export async function saveScan(
+  url: string,
+  score: number,
+  issues: Issue[]
+) {
   return prisma.scan.create({
     data: {
-      url: "https://example.com",
-      score: 92,
+      url,
+      score,
+
+      issues: {
+        create: issues,
+      },
+    },
+
+    include: {
+      issues: true,
     },
   });
 }

@@ -1,7 +1,8 @@
 import express from "express";
 import cors from "cors";
 import scanRoutes from "./routes/scan";
-import historyRoutes from "./routes/history.js";
+import historyRoutes from "./routes/history";
+import authRoutes from "./routes/auth"
 
 const app = express();
 
@@ -9,6 +10,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/scan", scanRoutes);
 app.use("/history", historyRoutes);
+app.use("/auth", authRoutes);
 
 app.get("/health", (_req, res) => {
   res.json({

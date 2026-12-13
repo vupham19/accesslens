@@ -1,0 +1,26 @@
+import express from "express";
+import cors from "cors";
+import scanRoutes from "./routes/scan";
+import historyRoutes from "./routes/history.js";
+
+const app = express();
+
+app.use(cors());
+app.use(express.json());
+app.use("/scan", scanRoutes);
+app.use("/history", historyRoutes);
+
+app.get("/health", (_req, res) => {
+  res.json({
+    status: "ok",
+    service: "accesslens-api",
+  });
+});
+
+const PORT = 4000;
+
+app.listen(PORT, () => {
+  console.log(
+    `API running on port ${PORT}`
+  );
+});

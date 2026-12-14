@@ -1,6 +1,7 @@
 {
   "name": "accessibility-audit-platform",
   "version": "1.0.0",
+  "packageManager": "npm@11.3.0",
   "description": "",
   "main": "index.js",
   "scripts": {

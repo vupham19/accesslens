@@ -5,7 +5,8 @@
       "moduleResolution": "Bundler",
       "strict": true,
       "esModuleInterop": true,
-      "outDir": "dist",
+      "rootDir": "./src",
+      "outDir": "./dist",
       "skipLibCheck": true
     },
     "include": ["src"]

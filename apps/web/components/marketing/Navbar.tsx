@@ -19,6 +19,14 @@ export function Navbar() {
                             History
                         </Link>
 
+                        <Link href="/login">
+                            Login
+                        </Link>
+
+                        <Link href="/register">
+                            Register
+                        </Link>
+
                         <a href="#features">
                             Features
                         </a>

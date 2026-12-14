@@ -22,7 +22,6 @@ export function HistoryContainer() {
         try {
             const data =
                 await getScanHistory();
-            console.log('data', data);
             setScans(data);
         } catch {
             setError(

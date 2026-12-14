@@ -1,13 +1,13 @@
 import { Router } from "express";
 
 import { scanSchema }
-    from "../schemas/scan-schema";
+    from "../schemas/scan-schema.js";
 
 import { runLighthouse }
-    from "../services/lighthouse-service";
+    from "../services/lighthouse-service.js";
 
 import { buildReport }
-    from "../services/report-service";
+    from "../services/report-service.js";
 import { saveScan } from "../services/scan-storage.js";
 import {
     requireAuth,

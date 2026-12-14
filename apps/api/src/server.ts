@@ -1,8 +1,8 @@
 import express from "express";
 import cors from "cors";
-import scanRoutes from "./routes/scan";
-import historyRoutes from "./routes/history";
-import authRoutes from "./routes/auth"
+import scanRoutes from "./routes/scan.js";
+import historyRoutes from "./routes/history.js";
+import authRoutes from "./routes/auth.js"
 
 const app = express();
 

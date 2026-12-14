@@ -1,17 +1,20 @@
-export async function getScanHistory() {
-    const API_URL =
-      process.env.NEXT_PUBLIC_API_URL;
+import {
+    getToken,
+  } from "@/lib/auth-storage";
 
+  export async function getScanHistory() {
+    const token =
+      getToken();
+      console.log('process.env.API_URL', process.env.API_URL);
     const response =
       await fetch(
-        `${API_URL}/history`
+        `${process.env.NEXT_PUBLIC_API_URL}/history`,
+        {
+          headers: {
+            Authorization:
+              `Bearer ${token}`,
+          },
+        }
       );
-
-    if (!response.ok) {
-      throw new Error(
-        "Failed to fetch history"
-      );
-    }
-
     return response.json();
   }

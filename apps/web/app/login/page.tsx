@@ -14,7 +14,7 @@ import {
 } from "@/services/auth-service";
 
 import {
-  saveToken,
+  saveToken, saveUser,
 } from "@/lib/auth-storage";
 
 export default function LoginPage() {
@@ -50,6 +50,10 @@ export default function LoginPage() {
 
       saveToken(
         result.token
+      );
+
+      saveUser(
+        result.user
       );
 
       router.push(

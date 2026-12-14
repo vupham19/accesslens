@@ -1,7 +1,22 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import {
+    isLoggedIn,
+    logout,
+} from "@/lib/auth-storage";
 
 export function Navbar() {
+    const [loggedIn, setLoggedIn] =
+        useState(false);
+
+    useEffect(() => {
+        setLoggedIn(
+            isLoggedIn()
+        );
+    }, []);
     return (
         <header className="border-b">
             <div className="container mx-auto flex h-16 items-center justify-between px-6">
@@ -15,17 +30,32 @@ export function Navbar() {
                             Home
                         </Link>
 
-                        <Link href="/history">
-                            History
-                        </Link>
+                        {loggedIn ? (
+                            <>
+                                <Link href="/history">
+                                    History
+                                </Link>
 
-                        <Link href="/login">
-                            Login
-                        </Link>
+                                <button
+                                    onClick={() => {
+                                        logout();
+                                        window.location.href = "/";
+                                    }}
+                                >
+                                    Logout
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <Link href="/login">
+                                    Login
+                                </Link>
 
-                        <Link href="/register">
-                            Register
-                        </Link>
+                                <Link href="/register">
+                                    Register
+                                </Link>
+                            </>
+                        )}
 
                         <a href="#features">
                             Features

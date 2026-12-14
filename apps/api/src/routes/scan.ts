@@ -9,10 +9,14 @@ import { runLighthouse }
 import { buildReport }
     from "../services/report-service";
 import { saveScan } from "../services/scan-storage.js";
+import {
+    requireAuth,
+    AuthRequest,
+} from "../middleware/auth-middleware.js";
 
 const router = Router();
 
-router.post("/", async (req, res) => {
+router.post("/", requireAuth, async (req: AuthRequest, res) => {
     const parsed =
         scanSchema.safeParse(req.body);
 
@@ -36,7 +40,8 @@ router.post("/", async (req, res) => {
         await saveScan(
             parsed.data.url,
             report.score,
-            report.issues
+            report.issues,
+            req.userId!
         );
 
         return res.json({

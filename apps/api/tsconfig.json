@@ -6,8 +6,9 @@
       "strict": true,
       "esModuleInterop": true,
       "rootDir": "./src",
-      "outDir": "./dist",
-      "skipLibCheck": true
+      "outDir": "dist",
+      "skipLibCheck": true,
+      "types": ["node"]
     },
     "include": ["src"]
   }

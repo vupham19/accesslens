@@ -48,7 +48,9 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
             scannedUrl: parsed.data.url,
             ...report,
         });
-    } catch {
+    } catch (error) {
+        console.error("SCAN ERROR:", error);
+
         return res.status(500).json({
             error:
                 "Scan failed",

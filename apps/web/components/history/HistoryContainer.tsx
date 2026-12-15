@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { getScanHistory } from "@/services/history-service";
+import { ReportLoading } from "../report/ReportLoading";
+import { ReportError } from "../report/ReportError";
 
 type Scan = {
     id: string;
@@ -34,23 +36,30 @@ export function HistoryContainer() {
 
     if (loading) {
         return (
-            <p>Loading history...</p>
+            <ReportLoading />
         );
     }
 
     if (error) {
         return (
-            <p className="text-red-500">
-                {error}
-            </p>
+            <ReportError
+                message={error}
+            />
         );
     }
 
     if (!scans.length) {
         return (
-            <p>
-                No scans found.
-            </p>
+            <div className="rounded-lg border p-8 text-center">
+                <h2 className="text-xl font-semibold">
+                    No Accessibility Reports Yet
+                </h2>
+
+                <p className="mt-2 text-muted-foreground">
+                    Run your first website scan
+                    to get started.
+                </p>
+            </div>
         );
     }
 

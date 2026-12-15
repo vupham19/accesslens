@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 
 import { getReport }
   from "@/lib/report-storage";
+import { ReportDetails } from "@/components/report/ReportDetails";
 
 export default function ResultsContent() {
 
@@ -40,7 +41,11 @@ export default function ResultsContent() {
       <p className="text-muted-foreground">
         Scanned URL: {report.scannedUrl}
       </p>
-
+      <ReportDetails
+        url={report.scannedUrl}
+        score={report.score}
+        issueCount={report.issues.length}
+      />
       <ScoreCard score={report.score} />
 
       <SummaryCards
@@ -51,7 +56,7 @@ export default function ResultsContent() {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <WcagBreakdown />
-        <Recommendations />
+        <Recommendations issues={report.issues} />
       </div>
 
       <IssuesTable issues={report.issues} />

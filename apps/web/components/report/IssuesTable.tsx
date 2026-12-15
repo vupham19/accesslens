@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 
 type Issue = {
     rule: string;
+    description: string;
     severity: string;
     status: string;
 };
@@ -38,6 +39,9 @@ export function IssuesTable({
                     <TableHead>Rule</TableHead>
                     <TableHead>Severity</TableHead>
                     <TableHead>Status</TableHead>
+                    <TableHead>
+                        Description
+                    </TableHead>
                 </TableRow>
             </TableHeader>
 
@@ -54,6 +58,9 @@ export function IssuesTable({
                         </TableCell>
                         <TableCell>
                             {issue.status}
+                        </TableCell>
+                        <TableCell>
+                            {issue.description}
                         </TableCell>
                     </TableRow>
                 ))}

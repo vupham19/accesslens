@@ -1,38 +1,41 @@
 export function buildReport(
     lighthouseResult: any
-) {
-    const accessibility =
-        lighthouseResult?.lhr?.categories?.accessibility;
+  ) {
+    const lhr =
+      lighthouseResult?.lhr;
 
-    const score = Math.round(
-        (accessibility?.score ?? 0) * 100
-    );
+    const accessibility =
+      lhr?.categories?.accessibility;
+
+    const audits =
+      lhr?.audits ?? {};
+
+    const failingAudits =
+      Object.values(audits)
+        .filter(
+          (audit: any) =>
+            audit.score !== null &&
+            audit.score < 1
+        )
+        .slice(0, 20);
 
     return {
-        score,
+      score: Math.round(
+        (accessibility?.score ?? 0) * 100
+      ),
 
-        summary: {
-            critical: 2,
-            warnings: 5,
-            passed: 18,
-        },
-
-        issues: [
-            {
-                rule: "Form labels",
-                severity: "Critical",
-                status: "Failed",
-            },
-            {
-                rule: "ARIA label",
-                severity: "Critical",
-                status: "Failed",
-            },
-            {
-                rule: "Color contrast",
-                severity: "Warning",
-                status: "Warning",
-            },
-        ],
+      issues:
+        failingAudits.map(
+          (audit: any) => ({
+            rule: audit.title,
+            description:
+              audit.description,
+            severity:
+              audit.score === 0
+                ? "Critical"
+                : "Warning",
+            status: "Failed",
+          })
+        ),
     };
-}
+  }

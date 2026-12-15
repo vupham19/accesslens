@@ -27,23 +27,24 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
     }
 
     try {
+        console.log("Starting scan");
         const lighthouseResult =
             await runLighthouse(
                 parsed.data.url
             );
-
+        console.log("Lighthouse completed");
         const report =
             buildReport(
                 lighthouseResult
             );
-
+        console.log("Report built");
         await saveScan(
             parsed.data.url,
             report.score,
             report.issues,
             req.userId!
         );
-
+        console.log("Scan saved");
         return res.json({
             scannedUrl: parsed.data.url,
             ...report,

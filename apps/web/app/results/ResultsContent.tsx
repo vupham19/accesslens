@@ -12,6 +12,12 @@ import { Button } from "@/components/ui/button";
 import { getReport }
   from "@/lib/report-storage";
 import { ReportDetails } from "@/components/report/ReportDetails";
+import { ExportButton }
+  from "@/components/report/ExportButton";
+
+import {
+  exportReport,
+} from "@/lib/pdf-export";
 
 export default function ResultsContent() {
 
@@ -41,13 +47,17 @@ export default function ResultsContent() {
       <p className="text-muted-foreground">
         Scanned URL: {report.scannedUrl}
       </p>
+      <ExportButton
+        onExport={() =>
+          exportReport(report)
+        }
+      />
       <ReportDetails
         url={report.scannedUrl}
         score={report.score}
         issueCount={report.issues.length}
       />
       <ScoreCard score={report.score} />
-
       <SummaryCards
         critical={report.summary?.critical}
         warnings={report.summary?.warnings}

@@ -1,4 +1,4 @@
-import { wcagMapping } from "../utils/wcag-mapping";
+import { wcagMapping } from "../utils/wcag-mapping.js";
 
 export function buildReport(
     lighthouseResult: any

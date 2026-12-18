@@ -14,6 +14,7 @@ type Issue = {
     description: string;
     severity: string;
     status: string;
+    category: string;
 };
 
 type Props = {
@@ -42,6 +43,9 @@ export function IssuesTable({
                     <TableHead>
                         Description
                     </TableHead>
+                    <TableHead>
+                        Category
+                    </TableHead>
                 </TableRow>
             </TableHeader>
 
@@ -61,6 +65,9 @@ export function IssuesTable({
                         </TableCell>
                         <TableCell>
                             {issue.description}
+                        </TableCell>
+                        <TableCell>
+                            {issue.category}
                         </TableCell>
                     </TableRow>
                 ))}

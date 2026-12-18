@@ -3,6 +3,7 @@ export type AccessibilityIssue = {
     description: string;
     severity: string;
     status: string;
+    category: string;
 };
 
 export type ScanResponse = {

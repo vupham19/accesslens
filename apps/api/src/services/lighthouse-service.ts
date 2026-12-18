@@ -5,20 +5,24 @@ export async function runLighthouse(
   url: string
 ) {
   const chrome = await launch({
-    chromeFlags: ["--headless"],
+    chromeFlags: ["--headless",
+      "--no-sandbox",
+      "--disable-setuid-sandbox",
+      "--disable-dev-shm-usage",],
   });
 
-  const result = await lighthouse(
-    url,
-    {
+  try {
+    const result = await lighthouse(url, {
       port: chrome.port,
-      onlyCategories: [
-        "accessibility",
-      ],
+      onlyCategories: ["accessibility"],
+    });
+
+    if (!result) {
+      throw new Error("Lighthouse returned no results");
     }
-  );
 
-  await chrome.kill();
-
-  return result;
+    return result;
+  } finally {
+    chrome.kill();
+  }
 }

@@ -2,8 +2,10 @@ import { prisma } from "../lib/prisma.js";
 
 type Issue = {
     rule: string;
+    description?: string;
     severity: string;
     status: string;
+    category?: string;
 };
 
 export async function saveScan(

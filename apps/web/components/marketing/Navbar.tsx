@@ -3,24 +3,27 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
     isLoggedIn,
     logout,
+    subscribeAuthState,
 } from "@/lib/auth-storage";
+import { logoutUser } from "@/services/auth-service";
 
 export function Navbar() {
-    const [loggedIn, setLoggedIn] =
-        useState(false);
+    const router = useRouter();
+    const loggedIn = useSyncExternalStore(
+        subscribeAuthState,
+        isLoggedIn,
+        () => false
+    );
     const [menuOpen, setMenuOpen] =
         useState(false);
+    const [logoutError, setLogoutError] =
+        useState("");
     const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-    useEffect(() => {
-        setLoggedIn(
-            isLoggedIn()
-        );
-    }, []);
 
     useEffect(() => {
         if (!menuOpen) {
@@ -41,6 +44,19 @@ export function Navbar() {
     const closeMenu = () => setMenuOpen(false);
     const navItemClassName =
         "cursor-pointer rounded-md px-2 py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0";
+
+    const handleLogout = async () => {
+        closeMenu();
+        setLogoutError("");
+
+        try {
+            await logoutUser();
+            logout();
+            router.push("/");
+        } catch {
+            setLogoutError("Unable to log out. Please try again.");
+        }
+    };
 
     return (
         <header className="relative border-b">
@@ -73,11 +89,7 @@ export function Navbar() {
                             </Link>
 
                             <button
-                                onClick={() => {
-                                    closeMenu();
-                                    logout();
-                                    window.location.href = "/";
-                                }}
+                                onClick={() => void handleLogout()}
                                 className={`${navItemClassName} text-left`}
                             >
                                 Logout
@@ -118,6 +130,13 @@ export function Navbar() {
                     >
                         How It Works
                     </a>
+                    <Link
+                        href="/about"
+                        onClick={closeMenu}
+                        className={navItemClassName}
+                    >
+                        About
+                    </Link>
                 </nav>
 
                 <div className="flex shrink-0 items-center gap-2">
@@ -137,11 +156,21 @@ export function Navbar() {
                         )}
                     </button>
 
-                    <Button className="h-9 px-2.5 text-xs font-semibold sm:h-10 sm:px-4 sm:text-sm">
-                        Start Free Scan
+                    <Button
+                        asChild
+                        className="h-9 cursor-pointer px-2.5 text-xs font-semibold sm:h-10 sm:px-4 sm:text-sm"
+                    >
+                        <Link href="/#scan-form">
+                            Start Free Scan
+                        </Link>
                     </Button>
                 </div>
             </div>
+            {logoutError && (
+                <p role="alert" className="container mx-auto px-4 py-2 text-sm text-red-500">
+                    {logoutError}
+                </p>
+            )}
         </header>
     );
 }

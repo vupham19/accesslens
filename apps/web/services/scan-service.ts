@@ -1,19 +1,16 @@
 import { ScanResponse } from "@/types/report";
-import { getToken } from "@/lib/auth-storage";
+import { apiFetch } from "@/services/api-fetch";
 
-const API_URL =
-        process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.NEXT_PUBLIC_API_URL;
 export async function runScan(
     url: string
 ): Promise<ScanResponse> {
-    const token = getToken();
-    const response = await fetch(
+    const response = await apiFetch(
         `${API_URL}/scan`,
         {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                Authorization: `Bearer ${token}`,
             },
             body: JSON.stringify({
                 url,

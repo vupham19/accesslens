@@ -1,6 +1,13 @@
 const TOKEN_KEY = "accesslens_token";
 const USER_KEY =
     "accesslens_user";
+const AUTH_CHANGE_EVENT = "accesslens:auth-change";
+
+function notifyAuthChange() {
+    if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event(AUTH_CHANGE_EVENT));
+    }
+}
 
 export function saveToken(
     token: string
@@ -9,6 +16,7 @@ export function saveToken(
         TOKEN_KEY,
         token
     );
+    notifyAuthChange();
 }
 
 export function getToken() {
@@ -21,6 +29,14 @@ export function logout() {
     localStorage.removeItem(
         TOKEN_KEY
     );
+    localStorage.removeItem(
+        USER_KEY
+    );
+    notifyAuthChange();
+}
+
+export function clearAuth() {
+    logout();
 }
 
 export function saveUser(
@@ -46,7 +62,21 @@ export function getUser() {
 }
 
 export function isLoggedIn() {
-    return !!localStorage.getItem(
-        "accesslens_token"
-    );
+    return !!getToken();
+}
+
+export function subscribeAuthState(
+    onChange: () => void
+) {
+    if (typeof window === "undefined") {
+        return () => {};
+    }
+
+    window.addEventListener(AUTH_CHANGE_EVENT, onChange);
+    window.addEventListener("storage", onChange);
+
+    return () => {
+        window.removeEventListener(AUTH_CHANGE_EVENT, onChange);
+        window.removeEventListener("storage", onChange);
+    };
 }

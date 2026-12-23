@@ -156,14 +156,6 @@ export function Navbar() {
                         )}
                     </button>
 
-                    <Button
-                        asChild
-                        className="h-9 cursor-pointer px-2.5 text-xs font-semibold sm:h-10 sm:px-4 sm:text-sm"
-                    >
-                        <Link href="/#scan-form">
-                            Start Free Scan
-                        </Link>
-                    </Button>
                 </div>
             </div>
             {logoutError && (

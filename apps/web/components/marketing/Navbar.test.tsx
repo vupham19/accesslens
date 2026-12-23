@@ -58,11 +58,6 @@ describe("Navbar", () => {
             expect(link).toHaveClass(...hoverAndFocusClasses);
         }
 
-        const startScanLink = screen.getByRole("link", {
-            name: "Start Free Scan",
-        });
-        expect(startScanLink).toHaveAttribute("href", "/#scan-form");
-        expect(startScanLink).toHaveClass("cursor-pointer");
     });
 
     it("gives Logout the same hover styles and a pointer cursor", async () => {

@@ -5,9 +5,6 @@ export function Hero() {
   return (
     <section className="container mx-auto px-6 py-32 text-center">
       <div className="max-w-4xl mx-auto">
-        <span className="rounded-full border px-4 py-1 text-sm">
-          Accessibility Testing Platform
-        </span>
 
         <h1 className="mt-8 text-6xl font-bold tracking-tight">
           Accessibility audits

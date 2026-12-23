@@ -1,9 +1,30 @@
 # API configuration
 
-Set `DATABASE_URL` and `JWT_SECRET` for the API. Set `CORS_ORIGINS` to a
-comma-separated list of exact frontend origins (for example
-`https://your-web-service.onrender.com`) in production. Local development
-allows `http://localhost:3000` and `http://127.0.0.1:3000` automatically.
+## Environment
+
+Set `DATABASE_URL` and `JWT_SECRET` for the API.
+
+In the Render API service's environment, set `CORS_ORIGINS` to the exact
+production frontend origin(s), comma-separated if there is more than one, for
+example:
+
+```text
+CORS_ORIGINS=https://<your-frontend-host>.onrender.com
+```
+
+Use the frontend's browser origin only: include the scheme and host, but no
+path or trailing slash. Add a custom domain and/or a second stable frontend
+origin as another comma-separated value when needed. Do not use `*`: the API
+uses credentialed requests for refresh-token cookies. Production startup fails
+when `CORS_ORIGINS` is empty so a missing Render setting is reported directly.
+Local development automatically allows `http://localhost:3000` and
+`http://127.0.0.1:3000`.
+
+For the web app, set `NEXT_PUBLIC_API_URL` to the API base URL without a
+trailing slash. Locally this is `http://localhost:4000`; in the deployed web
+service, use the API service's actual Render URL, such as
+`https://<your-api-service>.onrender.com`. The browser origin configured in
+the API's `CORS_ORIGINS` must match the deployed web URL exactly.
 
 The API generates Prisma Client from `prisma/schema.prisma` during dependency
 installation, before building, and as part of the `npm start` command. The

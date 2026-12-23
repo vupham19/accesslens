@@ -116,6 +116,10 @@ export function Navbar() {
                     >
                         How It Works
                     </a>
+                    <Link href="/about"
+                        className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0">
+                        About
+                    </Link>
                 </nav>
 
                 <div className="flex shrink-0 items-center gap-2">

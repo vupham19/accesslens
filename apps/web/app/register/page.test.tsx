@@ -65,6 +65,20 @@ describe("RegisterPage", () => {
         expect(mockPush).not.toHaveBeenCalled();
     });
 
+    it("links to login", () => {
+        render(<RegisterPage />);
+
+        expect(screen.getByRole("link", { name: "Login" }))
+            .toHaveAttribute("href", "/login");
+    });
+
+    it("links back to the home page", () => {
+        render(<RegisterPage />);
+
+        expect(screen.getByRole("link", { name: "Back to Home" }))
+            .toHaveAttribute("href", "/");
+    });
+
     it("disables the submit button while registration is in progress", async () => {
         const user = userEvent.setup();
         let resolveRegistration!: () => void;

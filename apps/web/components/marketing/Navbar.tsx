@@ -42,6 +42,8 @@ export function Navbar() {
     }, [menuOpen]);
 
     const closeMenu = () => setMenuOpen(false);
+    const navItemClassName =
+        "cursor-pointer rounded-md px-2 py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0";
 
     const handleLogout = async () => {
         closeMenu();
@@ -71,7 +73,7 @@ export function Navbar() {
                     <Link
                         href="/"
                         onClick={closeMenu}
-                        className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                        className={navItemClassName}
                     >
                         Home
                     </Link>
@@ -81,14 +83,14 @@ export function Navbar() {
                             <Link
                                 href="/history"
                                 onClick={closeMenu}
-                                className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                                className={navItemClassName}
                             >
                                 History
                             </Link>
 
                             <button
                                 onClick={() => void handleLogout()}
-                                className="rounded-md py-2 text-left text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                                className={`${navItemClassName} text-left`}
                             >
                                 Logout
                             </button>
@@ -98,7 +100,7 @@ export function Navbar() {
                             <Link
                                 href="/login"
                                 onClick={closeMenu}
-                                className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                                className={navItemClassName}
                             >
                                 Login
                             </Link>
@@ -106,7 +108,7 @@ export function Navbar() {
                             <Link
                                 href="/register"
                                 onClick={closeMenu}
-                                className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                                className={navItemClassName}
                             >
                                 Register
                             </Link>
@@ -116,7 +118,7 @@ export function Navbar() {
                     <a
                         href="#features"
                         onClick={closeMenu}
-                        className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                        className={navItemClassName}
                     >
                         Features
                     </a>
@@ -124,12 +126,15 @@ export function Navbar() {
                     <a
                         href="#how-it-works"
                         onClick={closeMenu}
-                        className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                        className={navItemClassName}
                     >
                         How It Works
                     </a>
-                    <Link href="/about"
-                        className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0">
+                    <Link
+                        href="/about"
+                        onClick={closeMenu}
+                        className={navItemClassName}
+                    >
                         About
                     </Link>
                 </nav>
@@ -142,7 +147,7 @@ export function Navbar() {
                         aria-controls="primary-navigation"
                         aria-expanded={menuOpen}
                         onClick={() => setMenuOpen((open) => !open)}
-                        className="inline-flex size-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
+                        className="inline-flex size-9 cursor-pointer items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
                     >
                         {menuOpen ? (
                             <X aria-hidden="true" className="size-4" />
@@ -151,8 +156,13 @@ export function Navbar() {
                         )}
                     </button>
 
-                    <Button className="h-9 px-2.5 text-xs font-semibold sm:h-10 sm:px-4 sm:text-sm">
-                        Start Free Scan
+                    <Button
+                        asChild
+                        className="h-9 cursor-pointer px-2.5 text-xs font-semibold sm:h-10 sm:px-4 sm:text-sm"
+                    >
+                        <Link href="/#scan-form">
+                            Start Free Scan
+                        </Link>
                     </Button>
                 </div>
             </div>

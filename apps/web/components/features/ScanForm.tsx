@@ -47,6 +47,7 @@ export function ScanForm() {
 
     return (
         <form
+            id="scan-form"
             onSubmit={handleSubmit(onSubmit)}
             className="mx-auto mt-10 max-w-2xl space-y-4"
         >
@@ -63,7 +64,7 @@ export function ScanForm() {
 
             <Button
                 type="submit"
-                className="w-full"
+                className="w-full cursor-pointer"
                 disabled={isLoading}
             >
                 {isLoading

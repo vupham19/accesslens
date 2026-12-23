@@ -36,16 +36,25 @@ describe("ScanForm", () => {
             screen.getByPlaceholderText("https://example.com"),
             "not a URL"
         );
-        await user.click(
-            screen.getByRole("button", {
-                name: "Run Accessibility Scan",
-            })
-        );
+        const scanButton = screen.getByRole("button", {
+            name: "Run Accessibility Scan",
+        });
+        expect(scanButton).toHaveClass("cursor-pointer");
+        await user.click(scanButton);
 
         expect(
             await screen.findByText("Please enter a valid URL")
         ).toBeInTheDocument();
         expect(mockRunScan).not.toHaveBeenCalled();
+    });
+
+    it("provides the scan form anchor target used by the home CTA", () => {
+        render(<ScanForm />);
+
+        const scanButton = screen.getByRole("button", {
+            name: "Run Accessibility Scan",
+        });
+        expect(scanButton.closest("form")).toHaveAttribute("id", "scan-form");
     });
 
     it("runs a scan, saves the report, and navigates to the results", async () => {

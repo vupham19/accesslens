@@ -55,7 +55,7 @@ export function Navbar() {
                     <Link
                         href="/"
                         onClick={closeMenu}
-                        className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                        className="rounded-md px-2 py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
                     >
                         Home
                     </Link>
@@ -65,7 +65,7 @@ export function Navbar() {
                             <Link
                                 href="/history"
                                 onClick={closeMenu}
-                                className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                                className="rounded-md px-2 py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
                             >
                                 History
                             </Link>
@@ -76,7 +76,7 @@ export function Navbar() {
                                     logout();
                                     window.location.href = "/";
                                 }}
-                                className="rounded-md py-2 text-left text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                                className="rounded-md px-2 py-2 text-left text-base font-semibold leading-6 text-foreground/80 transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
                             >
                                 Logout
                             </button>
@@ -86,7 +86,7 @@ export function Navbar() {
                             <Link
                                 href="/login"
                                 onClick={closeMenu}
-                                className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                                className="rounded-md px-2 py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
                             >
                                 Login
                             </Link>
@@ -94,7 +94,7 @@ export function Navbar() {
                             <Link
                                 href="/register"
                                 onClick={closeMenu}
-                                className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                                className="rounded-md px-2 py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
                             >
                                 Register
                             </Link>
@@ -104,7 +104,7 @@ export function Navbar() {
                     <a
                         href="#features"
                         onClick={closeMenu}
-                        className="rounded-md py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
+                        className="rounded-md px-2 py-2 text-base font-semibold leading-6 text-foreground/80 transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
                     >
                         Features
                     </a>
@@ -126,7 +126,7 @@ export function Navbar() {
                         aria-controls="primary-navigation"
                         aria-expanded={menuOpen}
                         onClick={() => setMenuOpen((open) => !open)}
-                        className="inline-flex size-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
+                        className="inline-flex size-9 items-center justify-center rounded-md border border-border text-foreground transition-colors hover:bg-nav-hover hover:text-white focus-visible:bg-nav-hover focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:hidden"
                     >
                         {menuOpen ? (
                             <X aria-hidden="true" className="size-4" />

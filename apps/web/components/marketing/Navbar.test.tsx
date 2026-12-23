@@ -4,13 +4,23 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Navbar } from "./Navbar";
 
-const { mockIsLoggedIn } = vi.hoisted(() => ({
+const { mockIsLoggedIn, mockSubscribeAuthState } = vi.hoisted(() => ({
     mockIsLoggedIn: vi.fn(),
+    mockSubscribeAuthState: vi.fn(() => () => {}),
 }));
 
 vi.mock("@/lib/auth-storage", () => ({
     isLoggedIn: mockIsLoggedIn,
     logout: vi.fn(),
+    subscribeAuthState: mockSubscribeAuthState,
+}));
+
+vi.mock("@/services/auth-service", () => ({
+    logoutUser: vi.fn(),
+}));
+
+vi.mock("next/navigation", () => ({
+    useRouter: () => ({ push: vi.fn() }),
 }));
 
 const hoverAndFocusClasses = [
@@ -41,11 +51,18 @@ describe("Navbar", () => {
             screen.getByRole("link", { name: "Register" }),
             screen.getByRole("link", { name: "Features" }),
             screen.getByRole("link", { name: "How It Works" }),
+            screen.getByRole("link", { name: "About" }),
         ];
 
         for (const link of links) {
             expect(link).toHaveClass(...hoverAndFocusClasses);
         }
+
+        const startScanLink = screen.getByRole("link", {
+            name: "Start Free Scan",
+        });
+        expect(startScanLink).toHaveAttribute("href", "/#scan-form");
+        expect(startScanLink).toHaveClass("cursor-pointer");
     });
 
     it("gives Logout the same hover styles and a pointer cursor", async () => {

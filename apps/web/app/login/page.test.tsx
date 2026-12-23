@@ -89,6 +89,13 @@ describe("LoginPage", () => {
             .toHaveAttribute("href", "/register");
     });
 
+    it("links back to the home page", () => {
+        render(<LoginPage />);
+
+        expect(screen.getByRole("link", { name: "Back to Home" }))
+            .toHaveAttribute("href", "/");
+    });
+
     it("shows its pending label while login is in progress", async () => {
         const user = userEvent.setup();
         let resolveLogin!: (value: { token: string; user: object }) => void;

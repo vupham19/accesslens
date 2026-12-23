@@ -127,6 +127,14 @@ export default function LoginPage() {
           Create an account
         </Link>
       </p>
+      <p className="mt-2 text-center text-sm">
+        <Link
+          href="/"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
+          Back to Home
+        </Link>
+      </p>
     </main>
   );
 }

@@ -12,7 +12,7 @@ export function signToken(
         },
         SECRET,
         {
-            expiresIn: "7d",
+            expiresIn: "15m",
         }
     );
 }

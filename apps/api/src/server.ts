@@ -6,7 +6,30 @@ import authRoutes from "./routes/auth.js"
 
 const app = express();
 
-app.use(cors());
+const configuredOrigins = (process.env.CORS_ORIGINS ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+if (process.env.NODE_ENV !== "production") {
+  configuredOrigins.push(
+    "http://localhost:3000",
+    "http://127.0.0.1:3000"
+  );
+}
+
+const allowedOrigins = new Set(configuredOrigins);
+
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.has(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error("Origin is not allowed by CORS"));
+  },
+  credentials: true,
+}));
 app.use(express.json());
 app.use("/scan", scanRoutes);
 app.use("/history", historyRoutes);

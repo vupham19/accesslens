@@ -32,6 +32,20 @@ export async function registerUser(
   return data;
 }
 
+export async function logoutUser() {
+  const response = await fetch(
+    `${API_URL}/auth/logout`,
+    {
+      method: "POST",
+      credentials: "include",
+    }
+  );
+
+  if (!response.ok) {
+    throw new Error("Logout failed");
+  }
+}
+
 export async function loginUser(
   email: string,
   password: string
@@ -40,6 +54,7 @@ export async function loginUser(
     `${API_URL}/auth/login`,
     {
       method: "POST",
+      credentials: "include",
       headers: {
         "Content-Type": "application/json",
       },

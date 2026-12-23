@@ -3,24 +3,27 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
     isLoggedIn,
     logout,
+    subscribeAuthState,
 } from "@/lib/auth-storage";
+import { logoutUser } from "@/services/auth-service";
 
 export function Navbar() {
-    const [loggedIn, setLoggedIn] =
-        useState(false);
+    const router = useRouter();
+    const loggedIn = useSyncExternalStore(
+        subscribeAuthState,
+        isLoggedIn,
+        () => false
+    );
     const [menuOpen, setMenuOpen] =
         useState(false);
+    const [logoutError, setLogoutError] =
+        useState("");
     const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-    useEffect(() => {
-        setLoggedIn(
-            isLoggedIn()
-        );
-    }, []);
 
     useEffect(() => {
         if (!menuOpen) {
@@ -39,6 +42,19 @@ export function Navbar() {
     }, [menuOpen]);
 
     const closeMenu = () => setMenuOpen(false);
+
+    const handleLogout = async () => {
+        closeMenu();
+        setLogoutError("");
+
+        try {
+            await logoutUser();
+            logout();
+            router.push("/");
+        } catch {
+            setLogoutError("Unable to log out. Please try again.");
+        }
+    };
 
     return (
         <header className="relative border-b">
@@ -71,11 +87,7 @@ export function Navbar() {
                             </Link>
 
                             <button
-                                onClick={() => {
-                                    closeMenu();
-                                    logout();
-                                    window.location.href = "/";
-                                }}
+                                onClick={() => void handleLogout()}
                                 className="rounded-md py-2 text-left text-base font-semibold leading-6 text-foreground/80 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 md:py-0"
                             >
                                 Logout
@@ -144,6 +156,11 @@ export function Navbar() {
                     </Button>
                 </div>
             </div>
+            {logoutError && (
+                <p role="alert" className="container mx-auto px-4 py-2 text-sm text-red-500">
+                    {logoutError}
+                </p>
+            )}
         </header>
     );
 }

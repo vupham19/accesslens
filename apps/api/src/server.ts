@@ -2,34 +2,12 @@ import express from "express";
 import cors from "cors";
 import scanRoutes from "./routes/scan.js";
 import historyRoutes from "./routes/history.js";
-import authRoutes from "./routes/auth.js"
+import authRoutes from "./routes/auth.js";
+import { createCorsOptions } from "./lib/cors.js";
 
 const app = express();
 
-const configuredOrigins = (process.env.CORS_ORIGINS ?? "")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
-
-if (process.env.NODE_ENV !== "production") {
-  configuredOrigins.push(
-    "http://localhost:3000",
-    "http://127.0.0.1:3000"
-  );
-}
-
-const allowedOrigins = new Set(configuredOrigins);
-
-app.use(cors({
-  origin(origin, callback) {
-    if (!origin || allowedOrigins.has(origin)) {
-      return callback(null, true);
-    }
-
-    return callback(new Error("Origin is not allowed by CORS"));
-  },
-  credentials: true,
-}));
+app.use(cors(createCorsOptions()));
 app.use(express.json());
 app.use("/scan", scanRoutes);
 app.use("/history", historyRoutes);

@@ -6,19 +6,22 @@ comma-separated list of exact frontend origins (for example
 allows `http://localhost:3000` and `http://127.0.0.1:3000` automatically.
 
 The API generates Prisma Client from `prisma/schema.prisma` during dependency
-installation and again before building. For a Render API service with
-`apps/api` as its root directory, use `npm ci && npm run build` as the build
-command, `npm start` as the start command, and `npx prisma migrate deploy` as
-the release command. The release command must run against the production
-`DATABASE_URL` before the new API version serves requests. Run
-`npx prisma migrate deploy` manually before starting the API if your host does
-not support a release command.
+installation, before building, and immediately before starting. The repository
+root is not an npm workspace and does not install API dependencies. In Render,
+set the API service's **Root Directory** to `apps/api`, **Build Command** to
+`npm ci --include=dev && npm run build`, **Start Command** to `npm start`, and
+**Pre-Deploy Command** to `npx prisma migrate deploy`. The pre-deploy command must run
+against the production `DATABASE_URL` before the new API version serves requests.
+If pre-deploy commands are unavailable, apply migrations manually before
+deploying the API.
+If the service root must remain the repository root, use
+`cd apps/api && npm ci --include=dev && npm run build` as the build command,
+`cd apps/api && npm start` as the start command, and
+`cd apps/api && npx prisma migrate deploy` as the pre-deploy command.
 
-If `prisma.refreshToken` is undefined, redeploy after ensuring the API install
-or build generated Prisma Client from this schema. If the generated client
-contains `refreshToken` but its table has not been created, Prisma reports a
-missing-table database error instead; apply pending migrations with
-`npx prisma migrate deploy`.
+The API fails during startup with an actionable error if the generated client
+does not expose `RefreshToken`. A missing database table is a separate Prisma
+database error; apply pending migrations with `npx prisma migrate deploy`.
 
 Refresh tokens are stored as hashes and are issued in an HttpOnly cookie;
 production cookies use `Secure` and `SameSite=None` for cross-origin

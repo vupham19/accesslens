@@ -2,32 +2,25 @@ import { Button } from "@/components/ui/button";
 import { ScanForm } from "@/components/features/ScanForm";
 
 export function Hero() {
-  return (
-    <section className="container mx-auto px-6 py-32 text-center">
-      <div className="max-w-4xl mx-auto">
+    return (
+        <section className="container mx-auto px-6 py-32 text-center">
+            <div className="max-w-4xl mx-auto">
 
-        <h1 className="mt-8 text-6xl font-bold tracking-tight">
-          Accessibility audits
-          <br />
-          made simple.
-        </h1>
+                <h1 className="mt-8 text-6xl font-bold tracking-tight">
+                    Accessibility audits
+                    <br />
+                    made simple.
+                </h1>
 
-        <p className="mt-6 text-xl text-muted-foreground">
-          Scan websites, identify WCAG violations, and generate
-          actionable accessibility reports in seconds.
-        </p>
+                <p className="mt-6 text-xl text-muted-foreground">
+                    Scan websites, identify WCAG violations, and generate
+                    actionable accessibility reports in seconds.
+                </p>
 
-        <div className="mt-10 flex justify-center gap-4">
-          <ScanForm />
-
-          <Button
-            variant="outline"
-            size="lg"
-          >
-            View Demo
-          </Button>
-        </div>
-      </div>
-    </section>
-  );
+                <div className="mt-10 flex justify-center gap-4">
+                    <ScanForm />
+                </div>
+            </div>
+        </section>
+    );
 }

@@ -8,10 +8,10 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "postinstall": "prisma generate --schema prisma/schema.prisma",
-    "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && prisma generate",
+    "prebuild": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && prisma generate --schema prisma/schema.prisma",
     "build": "tsc",
     "test": "node --experimental-test-module-mocks --import tsx --test test/*.test.ts",
-    "start": "node dist/server.js"
+    "start": "prisma generate --schema prisma/schema.prisma && node dist/server.js"
   },
   "keywords": [],
   "author": "",
